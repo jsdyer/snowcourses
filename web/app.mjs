@@ -50,8 +50,12 @@ function render(){
   el("rows").replaceChildren(...visible.map(r=>{const tr=element("tr");tr.dataset.selected=String(r===selected);for(const x of [r[0],value(r[2]),value(r[3]),r[4]||"—"])tr.append(element("td",x));return tr;}));
 }
 const alpine = initial.get("view")==="alps";
-el(alpine?"abroad":"here").setAttribute("aria-current","page");
-if(alpine) {
+const river=initial.get("view")==="river";
+el(river?"river-tab":alpine?"abroad":"here").setAttribute("aria-current","page");
+if(river){
+  for(const section of document.querySelectorAll("main>.panel")) section.hidden=section.id!=="river";
+  document.querySelector(".hero p").textContent="Follow the spring snowpack and river flow together. Pick a year or compare two springs on the same calendar.";
+} else if(alpine) {
   for(const section of document.querySelectorAll("main>.panel")) section.hidden=section.id!=="alpine";
   document.querySelector(".hero p").textContent="Find Swiss plots with snow depths like those at a B.C. snow course. Select any paired visit to see both measurements.";
 }
@@ -61,7 +65,10 @@ try{
  el("mode").onchange=()=>{el("year").replaceChildren();el("period").replaceChildren();showStations()};
  el("station").onchange=showPeriods;el("period").onchange=showYears;el("year").onchange=render;el("metric").onchange=render;
  el("download").onclick=()=>csvDownload("snowcourses-"+el("station").value+"-"+el("period").value+".csv",[["Station","Date","Nominal period","Snow depth cm","Water equivalent mm","Survey flag"],...visible.map(r=>[el("station").value,...r])]);
- if (alpine) {
+ if (river) {
+   try {await (await import("./river.mjs")).mount(courses,initial)}
+   catch {el("river-reading").textContent="The Fraser flow archive could not load. Reload or choose B.C. winters."}
+ } else if (alpine) {
    try { await (await import("./alps.mjs")).mount(courses,initial) }
    catch { el("coverage").textContent="The Swiss archive could not load. Try again or choose B.C. winters." }
  } else {

@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Try Grouse Mountain’s April survey, then select Barkerville under Automated station to compare the same date across earlier winters. Follow the full October–September season against earlier same-period medians, inspect sample sizes and share the station, measurement, date and year in one link. In B.C. & the Swiss Alps, choose a B.C. course and find the Swiss plot with the smallest average depth difference across shared visit dates.
+In Snow to river, compare Barkerville in 2023 and 2012. Jump to the largest spring flow at Hope and slide back to see how much water was still in the snow. Each year shows its number of days with both observations.
 <!-- /coolcode:guide -->
 
 [Browse snow station profiles](https://coolcode.ca/snowcourses/courses/) to see the latest unflagged measurement with a same-period baseline from at least two earlier years. Each profile links to the provincial source files and opens its selected station, date, year and metric in the explorer.
@@ -39,3 +40,9 @@ This is an interim mitigation, not a scheduling guarantee: GitHub does not docum
 [Compare B.C. with the Swiss Alps](https://coolcode.ca/snowcourses/?view=alps). Each pair uses the B.C. visit date and the SLF manual study plot's 06:00 UTC date. The chart includes unflagged B.C. depths and Swiss HS measurements. It keeps zeroes, drops missing values and orders visits by date. Closest depths minimizes mean absolute difference over each plot's own shared dates, requiring ten dates for that suggestion. Short records remain selectable. Weather, elevations and years can differ.
 
 [WSL Institute for Snow and Avalanche Research SLF](https://www.slf.ch/) provides [manual study plot records](https://measurement-data.slf.ch/study-plot/) ([DOI](https://doi.org/10.16904/envidat.408), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [terms](https://www.slf.ch/en/services-and-products/slf-data-service/)). CoolCode filters, pairs and calculates differences. Visitors only fetch the local snapshot. The daily refresh runs `python3 scripts/refresh.py` and checks the Swiss bulk archive when 30 days have elapsed. A failed Swiss check warns and retains the prior edition. No account is needed. Run the ordinary tests and build before publishing on main.
+
+## [Snow to river](https://coolcode.ca/snowcourses/?view=river)
+
+The six automated B.C. station histories join by calendar date to a fixed March–July historical edition of [Environment and Climate Change Canada’s daily mean hydrometric archive](https://open.canada.ca/data/en/dataset/1ee9e14d-0814-5201-a3be-705809d8ee0e), Fraser River at Hope, 08MF005. Contains information licensed under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The saved edition covers 1968–2024. Choose any available station, year and date. Settings stay local and the share URL contains these choices. The CSV includes the source flags.
+
+Daily snow water (mm) and mean flow (m³/s) have separate scales. The first highest reported value in each series is marked. Missing daily readings break the line. All reported flow values including estimates are kept. The timing comparison measures no causal relationship or speed of water travel. Rebuild the historical edition with `python3 scripts/fraser.py --last 2025` and review the archive before publication. This dated reference is independent of the routine snow update. The script checks coverage, station, dates and duplicates.

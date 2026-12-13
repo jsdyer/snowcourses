@@ -1,7 +1,7 @@
 {
   "id": "snowcourses",
   "title": "Snow Courses",
-  "description": "Follow a winter at a B.C. snow station and compare snow depth or water equivalent with earlier seasons.",
+  "description": "Compare B.C. snowpack with earlier winters, Swiss snow depths or the rise of the Fraser River at Hope.",
   "category": "places",
   "tags": [
     "snow",
@@ -12,7 +12,11 @@
     "winter",
     "Swiss Alps",
     "SLF",
-    "snow depth"
+    "snow depth",
+    "snowmelt",
+    "river flow",
+    "Hope",
+    "ECCC"
   ],
   "icon": "layers",
   "url": "/snowcourses/",
@@ -21,7 +25,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "B.C. publishes snow surveys and automated readings. SLF provides manual snow depths in Switzerland.",
+    "detail": "B.C. snow stations, historical ECCC river discharge and Swiss SLF snow depths.",
     "cadence": "Daily",
     "probes": [
       {

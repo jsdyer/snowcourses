@@ -69,6 +69,15 @@ def main():
                 assert page.locator("#pair-data tr").count()>=10
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "swiss.png"), full_page=True)
+                page.click("#river-tab")
+                page.locator("#river-flow svg").wait_for()
+                assert page.locator("#river-table tr").count()==306
+                page.click("#river-peak")
+                assert page.locator("#river-link").get_attribute("href")==page.url
+                page.select_option("#river-station","1C17P")
+                page.select_option("#river-b","")
+                assert page.locator("#river-table tr").count()==153
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, source data, filtering and mobile layout")

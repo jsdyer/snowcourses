@@ -3,7 +3,29 @@
 <link rel="canonical" href="https://coolcode.ca/snowcourses/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}#readme">Tool guide ↗</a></header>
-<main id="main"><div class="hero"><h1>{{TITLE}}</h1><p>How does the snowpack at a B.C. station compare with earlier winters? Choose a station and year. Water equivalent is the depth of water you would get if the snow melted.</p><div class="meta" id="edition" role="status">Loading published records…</div></div><nav class="routes" aria-label="Snow comparisons"><a id="here" href="./">B.C. winters</a><a id="abroad" href="?view=alps">B.C. &amp; the Swiss Alps</a></nav>
+<main id="main"><div class="hero"><h1>{{TITLE}}</h1><p>How does the snowpack at a B.C. station compare with earlier winters? Choose a station and year. Water equivalent is the depth of water you would get if the snow melted.</p><div class="meta" id="edition" role="status">Loading published records…</div></div><nav class="routes" aria-label="Snow comparisons"><a id="here" href="./">B.C. winters</a><a id="abroad" href="?view=alps">B.C. &amp; the Swiss Alps</a><a id="river-tab" href="?view=river">Snow to river</a></nav>
+<section id="river" class="panel" hidden>
+<h2>When did the Fraser rise at Hope?</h2>
+<div class="controls">
+<label>Snow station<select id="river-station"></select></label>
+<label>Spring<select id="river-a"></select></label>
+<label>Compare with<select id="river-b"></select></label>
+</div>
+<section class="season">
+<div class="key" id="river-legend"></div>
+<h3>Water in snow · mm</h3><div id="river-snow"></div>
+<h3>River flow · m³/s</h3><div id="river-flow"></div>
+<label>Explore both charts · <span id="river-date"></span><input type="range" min="0" id="river-day"></label>
+<div id="river-reading" aria-live="polite">Loading historical daily records…</div>
+<div class="controls"><button id="river-pack">First year’s snow peak</button><button id="river-peak">First year’s flow peak</button><a id="river-link">Link to this day</a></div>
+<div id="river-summary"></div>
+<details><summary>Daily observations and CSV</summary><button id="river-download">Download both series</button>
+<div class="scroller"><table><thead><tr><th>Date</th><th>Snow water (mm)</th><th>Flow (m³/s)</th><th>Flow flag</th></tr></thead><tbody id="river-table"></tbody></table></div></details>
+</section>
+<p>One station measures water held in the snow at 16:00 UTC. The river gauge measures daily mean flow from the whole upstream basin. Rain, tributaries and different elevations all matter. The time between peaks does not measure water travel time.</p>
+<p class="hint">March 1–July 31 by published calendar date. We show the first day tied for each maximum in the available observations. Snow gaps stay blank. The daily table marks estimates, partial days and ice conditions. Use the comparison for historical exploration only.</p>
+<p class="meta">Fraser River at Hope · 08MF005 · <span id="river-source"></span> · <a href="https://api.weather.gc.ca/collections/hydrometric-daily-mean">Environment and Climate Change Canada</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a> · <a href="https://coolcode.ca/riverpulse/">Explore River Pulse</a></p>
+</section>
 <section class="panel" id="alpine" hidden>
 <h2>How deep was the snow on the same day?</h2>
 <div class="controls">

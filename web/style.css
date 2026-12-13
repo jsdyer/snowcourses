@@ -51,3 +51,14 @@ footer{border-top:1px solid var(--line);padding:1rem 0 2rem} .skip{position:abso
 #reading{font-weight:650;border-left:3px solid var(--accent);padding:.7rem;background:var(--soft)}
 #pair-download{margin:.7rem 0}
 @media(max-width:550px){#pair-plot{gap:1px}#alpine .controls:first-of-type label{width:100%}#alpine .controls:first-of-type select{width:100%}}
+#river .key span+span:before{border-color:#a74911}
+#river .controls label{max-width:100%}
+#river svg{display:block;width:100%;cursor:crosshair}
+#river svg text{font:12px system-ui;fill:#35566a}
+#river h3{font-size:1.32rem}
+#river-day{display:block;width:100%;margin:.7em 0;accent-color:var(--accent)}
+#river-reading{background:var(--soft);padding:.8rem;border-left:4px solid var(--accent);font-variant-numeric:tabular-nums}
+#river-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1rem}
+#river-summary div{border-top:3px solid #006386;padding:.7rem 0}
+#river-summary div+div{border-top-color:#a74911}
+#river .hint{margin-top:.7rem}
