@@ -9,7 +9,10 @@
     "Fraser",
     "British Columbia",
     "surveys",
-    "winter"
+    "winter",
+    "Swiss Alps",
+    "SLF",
+    "snow depth"
   ],
   "icon": "layers",
   "url": "/snowcourses/",
@@ -18,7 +21,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Provincial surveyors measure snow courses and automated instruments report readings from Fraser basin stations.",
+    "detail": "B.C. publishes snow surveys and automated readings. SLF provides manual snow depths in Switzerland.",
     "cadence": "Daily",
     "probes": [
       {

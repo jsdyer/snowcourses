@@ -49,16 +49,27 @@ function render(){
   el("summary").textContent=visible.length+" entries for "+station.name+" · "+pLabel(period)+(station.elevation?" · "+station.elevation+" m elevation":"");
   el("rows").replaceChildren(...visible.map(r=>{const tr=element("tr");tr.dataset.selected=String(r===selected);for(const x of [r[0],value(r[2]),value(r[3]),r[4]||"—"])tr.append(element("td",x));return tr;}));
 }
+const alpine = initial.get("view")==="alps";
+el(alpine?"abroad":"here").setAttribute("aria-current","page");
+if(alpine) {
+  for(const section of document.querySelectorAll("main>.panel")) section.hidden=section.id!=="alpine";
+  document.querySelector(".hero p").textContent="Find Swiss plots with snow depths like those at a B.C. snow course. Select any paired visit to see both measurements.";
+}
 try{
  const [status,records]=await loadData();courses=records;
  el("edition").textContent=status.manual+" manual courses · "+status.automated+" automated stations · latest observation "+status.latest+" · retrieved "+status.retrieved;
  el("mode").onchange=()=>{el("year").replaceChildren();el("period").replaceChildren();showStations()};
  el("station").onchange=showPeriods;el("period").onchange=showYears;el("year").onchange=render;el("metric").onchange=render;
  el("download").onclick=()=>csvDownload("snowcourses-"+el("station").value+"-"+el("period").value+".csv",[["Station","Date","Nominal period","Snow depth cm","Water equivalent mm","Survey flag"],...visible.map(r=>[el("station").value,...r])]);
+ if (alpine) {
+   try { await (await import("./alps.mjs")).mount(courses,initial) }
+   catch { el("coverage").textContent="The Swiss archive could not load. Try again or choose B.C. winters." }
+ } else {
  const linked=courses[initial.get("station")];
  if(linked)el("mode").value=linked.mode;
  if(["2","3"].includes(initial.get("metric")))el("metric").value=initial.get("metric");
  showStations();initial=null;
  let lastWidth=0;
  new ResizeObserver(([entry])=>{const width=entry.contentRect.width;if(width!==lastWidth){lastWidth=width;render();}}).observe(el("season-plot"));
+ }
 }catch{el("edition").textContent="Unable to load the published observations. Try reloading or use the provincial source below.";}

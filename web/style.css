@@ -37,3 +37,17 @@ footer{border-top:1px solid var(--line);padding:1rem 0 2rem} .skip{position:abso
 .key span+span::before{border-color:#79715c;border-top-style:dashed}#departure{font-weight:650}#share{display:inline-block;margin-top:.7rem}
 
 #departure{max-width:73ch;margin:.75rem 0 1rem;padding:.7rem 1rem;background:var(--soft);border-left:3px solid var(--accent)}
+.routes{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.routes a{padding:.5rem .8rem;border:1px solid var(--accent);border-radius:4px;font-weight:600}
+.routes [aria-current]{background:var(--accent);color:white;text-decoration:none}
+#alpine .controls label{max-width:100%}
+#alpine :is(.hint,#near-note){color:var(--muted);font-size:.88rem;margin:.5rem 0}
+#alpine .key span+span:before{border-top:3px solid #a64918}
+#pair-plot{height:clamp(145px,24vw,225px);display:flex;gap:2px;background:linear-gradient(to bottom,#f0f6f8,white);border-bottom:1px solid var(--muted)}
+#pair-plot button{padding:0;min-width:0;flex:1 1 0;display:flex;align-items:end;justify-content:center;background:none;border-radius:0}
+#pair-plot button:hover,#pair-plot button[aria-pressed=true]{background:#f9e8cc;box-shadow:0 2px #a64918}
+#pair-plot span{display:block;width:45%;max-width:50px;background:#006386}
+#pair-plot span+span{background:#a64918}
+#reading{font-weight:650;border-left:3px solid var(--accent);padding:.7rem;background:var(--soft)}
+#pair-download{margin:.7rem 0}
+@media(max-width:550px){#pair-plot{gap:1px}#alpine .controls:first-of-type label{width:100%}#alpine .controls:first-of-type select{width:100%}}

@@ -3,7 +3,34 @@
 <link rel="canonical" href="https://coolcode.ca/snowcourses/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}#readme">Tool guide ↗</a></header>
-<main id="main"><div class="hero"><h1>{{TITLE}}</h1><p>How does the snowpack at a B.C. station compare with earlier winters? Choose a station and year. Water equivalent is the depth of water you would get if the snow melted.</p><div class="meta" id="edition" role="status">Loading published records…</div></div><section class="panel"><h2>Compare snow surveys</h2><p id="departure" aria-live="polite"></p><div class="controls"><label>Observation method<select id="mode"><option>Manual survey</option><option>Automated station</option></select></label><label>Station<select id="station"></select></label><label>Comparison date or period<select id="period"></select></label><label>Observation year<select id="year"></select></label></div>
+<main id="main"><div class="hero"><h1>{{TITLE}}</h1><p>How does the snowpack at a B.C. station compare with earlier winters? Choose a station and year. Water equivalent is the depth of water you would get if the snow melted.</p><div class="meta" id="edition" role="status">Loading published records…</div></div><nav class="routes" aria-label="Snow comparisons"><a id="here" href="./">B.C. winters</a><a id="abroad" href="?view=alps">B.C. &amp; the Swiss Alps</a></nav>
+<section class="panel" id="alpine" hidden>
+<h2>How deep was the snow on the same day?</h2>
+<div class="controls">
+<label>B.C. snow course<select id="bc"></select></label>
+<label>Survey period<select id="season-date"></select></label>
+<label>Swiss study plot<select id="swiss"></select></label>
+<button id="nearest" disabled>Find closest depths</button>
+</div>
+<p id="coverage" class="hint" role="status">Checking shared survey dates…</p>
+<p id="pair-unavailable" hidden>No matching visits. Try another period or course.</p>
+<div id="pair-results" hidden>
+<section class="season">
+<h3 id="pair-title"></h3>
+<p id="pair-description"></p>
+<div class="key"><span id="bc-key"></span><span id="ch-key"></span></div>
+<div id="pair-plot" role="group" aria-label="Select a matched visit"></div>
+<p class="hint" id="extent"></p>
+<div class="controls"><button id="earlier">Earlier</button><label>Survey visit<select id="pair-date"></select></label><button id="later">Later</button><a id="pair-link">Link to this visit</a></div>
+<p id="reading" aria-live="polite"></p><p id="near-note"></p>
+<details><summary>Paired measurements and download</summary><button id="pair-download">Download CSV</button>
+<div class="scroller"><table><thead><tr><th>Visit</th><th>B.C. (cm)</th><th>Swiss plot (cm)</th><th>B.C. minus Swiss (cm)</th></tr></thead><tbody id="pair-data"></tbody></table></div></details>
+</section>
+</div>
+<p>Survey periods are labels. A B.C. crew may visit in late March for the April 1 survey. We use their actual date and the Swiss reading at 06:00 UTC on that date. We leave out flagged visits and missing readings, and keep measured zeroes. Elevation, terrain and observation times vary.</p>
+<p class="meta">Manual snow depths from <a href="https://www.slf.ch/">WSL Institute for Snow and Avalanche Research SLF</a> · <a href="https://doi.org/10.16904/envidat.408">Study plots</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CoolCode matched dates and calculated differences. Use these records for historical comparisons only.</p>
+</section>
+<section class="panel"><h2>Compare snow surveys</h2><p id="departure" aria-live="polite"></p><div class="controls"><label>Observation method<select id="mode"><option>Manual survey</option><option>Automated station</option></select></label><label>Station<select id="station"></select></label><label>Comparison date or period<select id="period"></select></label><label>Observation year<select id="year"></select></label></div>
 <p class="station-directory"><a href="./courses/">Browse B.C. snow course profiles</a></p><p id="scope" class="hint"></p><div class="stats" id="stats" aria-live="polite"></div>
 <label>Compare measurement<select id="metric"><option value="3">Water equivalent (mm)</option><option value="2">Snow depth (cm)</option></select></label><section class="season"><h3 id="season-name"></h3><p id="season-measure"></p><p class="key"><span>This winter</span><span>Earlier same-period median</span></p><div id="season-plot"></div>
 <details><summary>Season measurements and median sample sizes</summary><div class="scroller"><table><thead><tr><th>Period (MM-DD)</th><th>Observed</th><th>Measured</th><th>Earlier median</th><th>Earlier winters</th><th>Flag</th></tr></thead><tbody id="season-body"></tbody></table></div></details></section>

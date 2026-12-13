@@ -54,6 +54,21 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.click("#abroad")
+                page.locator("#pair-plot button").first.wait_for()
+                assert page.locator("#swiss option").count()>40
+                assert "Engelberg" in page.inner_text("#reading")
+                page.click("#earlier")
+                link = page.locator("#pair-link").get_attribute("href")
+                assert link == page.url and "at=" in link
+                reading = page.inner_text("#reading")
+                page.reload()
+                page.wait_for_selector("#pair-link[href]")
+                assert page.inner_text("#reading")==reading
+                page.click("#nearest")
+                assert page.locator("#pair-data tr").count()>=10
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.screenshot(path=str(screenshots / "swiss.png"), full_page=True)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, source data, filtering and mobile layout")

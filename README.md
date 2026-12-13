@@ -3,7 +3,7 @@
 [Open Snow Courses](https://coolcode.ca/snowcourses/) to compare the same survey period at a B.C. snow course across years, or the same calendar date at one of six Fraser basin automated stations.
 
 <!-- coolcode:guide -->
-Try Grouse Mountain’s April survey, then select Barkerville under Automated station to compare the same date across earlier winters. Follow the full October–September season against earlier same-period medians, inspect sample sizes and share the station, measurement, date and year in one link.
+Try Grouse Mountain’s April survey, then select Barkerville under Automated station to compare the same date across earlier winters. Follow the full October–September season against earlier same-period medians, inspect sample sizes and share the station, measurement, date and year in one link. In B.C. & the Swiss Alps, choose a B.C. course and find the Swiss plot with the smallest average depth difference across shared visit dates.
 <!-- /coolcode:guide -->
 
 [Browse snow station profiles](https://coolcode.ca/snowcourses/courses/) to see the latest unflagged measurement with a same-period baseline from at least two earlier years. Each profile links to the provincial source files and opens its selected station, date, year and metric in the explorer.
@@ -33,3 +33,9 @@ Public GitHub repositories can have scheduled workflows disabled after 60 days o
 
 This is an interim mitigation, not a scheduling guarantee: GitHub does not document active-workflow renewal as a permanent exemption, and scheduled runs can be delayed or dropped. A scheduler on our own Linux server is the planned independent trigger. The guard does not collect data, create dummy commits, or change source/check timestamps; successful collection and published data freshness still need monitoring.
 <!-- /schedule-reliability -->
+
+## Comparing manual snow depths
+
+[Compare B.C. with the Swiss Alps](https://coolcode.ca/snowcourses/?view=alps). Each pair uses the B.C. visit date and the SLF manual study plot's 06:00 UTC date. The chart includes unflagged B.C. depths and Swiss HS measurements. It keeps zeroes, drops missing values and orders visits by date. Closest depths minimizes mean absolute difference over each plot's own shared dates, requiring ten dates for that suggestion. Short records remain selectable. Weather, elevations and years can differ.
+
+[WSL Institute for Snow and Avalanche Research SLF](https://www.slf.ch/) provides [manual study plot records](https://measurement-data.slf.ch/study-plot/) ([DOI](https://doi.org/10.16904/envidat.408), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [terms](https://www.slf.ch/en/services-and-products/slf-data-service/)). CoolCode filters, pairs and calculates differences. Visitors only fetch the local snapshot. The daily refresh runs `python3 scripts/refresh.py` and checks the Swiss bulk archive when 30 days have elapsed. A failed Swiss check warns and retains the prior edition. No account is needed. Run the ordinary tests and build before publishing on main.

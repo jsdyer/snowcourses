@@ -97,3 +97,11 @@ def update(files, path=ROOT):
 if __name__=='__main__':
     with ThreadPoolExecutor(max_workers=3) as pool:
         update(dict(zip(FILES,pool.map(get_file,FILES))))
+    # The monthly Swiss bulk file is independent of daily provincial retrievals.
+    import swiss
+    try:
+        swiss.update(ROOT)
+    except (OSError, ValueError, KeyError, csv.Error) as error:
+        if not (ROOT / "alps.json.gz").exists():
+            raise
+        print(f"::warning::Keeping previous SLF archive ({type(error).__name__})")
