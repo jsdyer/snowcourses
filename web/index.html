@@ -1,9 +1,14 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>BC Snow Depth and Water Equivalent History · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
-<link rel="canonical" href="https://coolcode.ca/snowcourses/">
+<meta name="theme-color" content="#0b304a"><link rel="canonical" href="https://coolcode.ca/snowcourses/">
 </head>
-<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}#readme">Tool guide ↗</a></header>
-<main id="main"><div class="hero"><h1>{{TITLE}}</h1><p>How does the snowpack at a B.C. station compare with earlier winters? Choose a station and year. Water equivalent is the depth of water you would get if the snow melted.</p><div class="meta" id="edition" role="status">Loading published records…</div></div><nav class="routes" aria-label="Snow comparisons"><a id="here" href="./">B.C. winters</a><a id="abroad" href="?view=alps">B.C. &amp; the Swiss Alps</a><a id="river-tab" href="?view=river">Snow to river</a></nav>
+<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}#readme">Tool guide</a></header>
+<main id="main"><div class="hero">
+<div class="place">British Columbia</div>
+<h1>{{TITLE}}</h1>
+<p>Compare a B.C. station’s snowpack with earlier winters.</p>
+</div>
+<nav class="routes" aria-label="Snow comparisons"><a id="here" href="./">B.C. winters</a><a id="abroad" href="?view=alps">B.C. &amp; the Swiss Alps</a><a id="river-tab" href="?view=river">Snow to river</a></nav>
 <section id="river" class="panel" hidden>
 <h2>When did the Fraser rise at Hope?</h2>
 <div class="controls">
@@ -52,9 +57,37 @@
 <p>Survey periods are labels. A B.C. crew may visit in late March for the April 1 survey. We use their actual date and the Swiss reading at 06:00 UTC on that date. We leave out flagged visits and missing readings, and keep measured zeroes. Elevation, terrain and observation times vary.</p>
 <p class="meta">Manual snow depths from <a href="https://www.slf.ch/">WSL Institute for Snow and Avalanche Research SLF</a> · <a href="https://doi.org/10.16904/envidat.408">Study plots</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CoolCode matched dates and calculated differences. Use these records for historical comparisons only.</p>
 </section>
-<section class="panel"><h2>Compare snow surveys</h2><p id="departure" aria-live="polite"></p><div class="controls"><label>Observation method<select id="mode"><option>Manual survey</option><option>Automated station</option></select></label><label>Station<select id="station"></select></label><label>Comparison date or period<select id="period"></select></label><label>Observation year<select id="year"></select></label></div>
-<p class="station-directory"><a href="./courses/">Browse B.C. snow course profiles</a></p><p id="scope" class="hint"></p><div class="stats" id="stats" aria-live="polite"></div>
-<label>Compare measurement<select id="metric"><option value="3">Water equivalent (mm)</option><option value="2">Snow depth (cm)</option></select></label><section class="season"><h3 id="season-name"></h3><p id="season-measure"></p><p class="key"><span>This winter</span><span>Earlier same-period median</span></p><div id="season-plot"></div>
+<section class="panel" id="winters">
+<div class="panel-heading">
+  <h2>Compare snow surveys</h2>
+  <p class="station-directory"><a href="./courses/">Browse B.C. snow course profiles</a></p>
+</div>
+<div class="controls">
+  <label>Observation method<select id="mode"><option>Manual survey</option><option>Automated station</option></select></label>
+  <label>Station<select id="station"></select></label>
+  <label>Survey period or date<select id="period"></select></label>
+  <label>Observation year<select id="year"></select></label>
+  <label>Compare measurement<select id="metric"><option value="3">Water equivalent (mm)</option><option value="2">Snow depth (cm)</option></select></label>
+</div>
+<div class="year-tools" role="group" aria-label="Available observation years">
+  <button type="button" id="older" disabled>← Earlier year</button>
+  <button type="button" id="newer" disabled>Later year →</button>
+  <button type="button" id="recent" disabled>Latest</button>
+  <a id="share">Link to this comparison</a>
+</div>
+<div class="observation">
+  <p id="departure" aria-live="polite"></p>
+  <div class="stats" id="stats" aria-live="polite"></div>
+</div>
+<p id="scope" class="hint"></p>
+<p class="hint">Water equivalent is the depth of water you would get if the snow melted.</p>
+<section class="season"><h3 id="season-name"></h3><p id="season-measure"></p><p class="key"><span>This winter</span><span>Earlier same-period median</span></p><div id="season-plot"></div>
 <details><summary>Season measurements and median sample sizes</summary><div class="scroller"><table><thead><tr><th>Period (MM-DD)</th><th>Observed</th><th>Measured</th><th>Earlier median</th><th>Earlier winters</th><th>Flag</th></tr></thead><tbody id="season-body"></tbody></table></div></details></section>
-<h3>Same survey period across years</h3><div id="chart"></div><p><a id="share">Link to this comparison</a></p>
-</section><section class="panel"><h2>Survey records</h2><p id="summary" class="summary"></p><button id="download" class="ghost">Download this comparison</button><div class="scroller"><table><thead><tr><th>Observed</th><th>Snow depth (cm)</th><th>Water equivalent (mm)</th><th>Source flag</th></tr></thead><tbody id="rows"></tbody></table></div></section></main><footer>Source · <a href="https://www2.gov.bc.ca/gov/content/environment/air-land-water/water/drought-flooding-dikes-dams/river-forecast-centre/snow-survey-water-supply-bulletin">Province of B.C. snow survey data</a> · <a href="{{SOURCE_URL}}#readme">Coverage and methods</a> <a href="https://coolcode.ca/report/?tool=snowcourses" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>
+<h3>Same survey period across years</h3><div id="chart"></div>
+</section><section class="panel"><h2>Survey records</h2><p id="summary" class="summary"></p><button id="download" class="ghost">Download this comparison</button><div class="scroller"><table><thead><tr><th>Observed</th><th>Snow depth (cm)</th><th>Water equivalent (mm)</th><th>Source flag</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<aside id="notes" aria-label="About these observations">
+  <div class="meta" id="edition" role="status">Loading published records…</div>
+  <p class="meta">Comparisons run in your browser. Shared links include your selections.</p>
+  <p class="meta" data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+</aside>
+</main><footer>Source · <a href="https://www2.gov.bc.ca/gov/content/environment/air-land-water/water/drought-flooding-dikes-dams/river-forecast-centre/snow-survey-water-supply-bulletin">Province of B.C. snow survey data</a> · <a href="{{SOURCE_URL}}#readme">Coverage and methods</a> <a href="https://coolcode.ca/report/?tool=snowcourses" referrerpolicy="no-referrer">Report an issue</a></footer></body></html>

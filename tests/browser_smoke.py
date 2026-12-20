@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -24,7 +25,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None)
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -40,6 +41,20 @@ def main():
                 assert page.locator("#season-plot svg path").count()==2
                 assert page.locator("#chart svg circle").count()>10
                 assert page.locator("#season-body tr").count()>=3
+                years = page.locator("#year option").all_text_contents()
+                assert page.locator("#stats i").count() == 2
+                assert page.locator("#newer").is_disabled()
+                page.click("#older")
+                assert page.locator("#year").input_value() == years[1]
+                assert "year=" + years[1] in page.locator("#share").get_attribute("href")
+                page.click("#newer")
+                assert page.locator("#year").input_value() == years[0]
+                page.select_option("#year", years[-1])
+                assert page.locator("#older").is_disabled()
+                assert page.locator("#stats i").count() == 0
+                page.click("#recent")
+                assert page.locator("#year").input_value() == years[0]
+                assert page.locator("#recent").is_disabled()
                 link=page.locator("#share").get_attribute("href")
                 page.goto(link)
                 page.locator("#season-plot svg").wait_for()
@@ -54,6 +69,10 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.click("#older")
+                assert page.locator("#newer").is_enabled()
+                page.click("#recent")
+                assert page.locator("#recent").is_disabled()
                 page.click("#abroad")
                 page.locator("#pair-plot button").first.wait_for()
                 assert page.locator("#swiss option").count()>40

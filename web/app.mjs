@@ -31,7 +31,24 @@ function showYears(){
   if(years.includes(Number(previous)))el("year").value=previous;
   render();
 }
+function yearControls() {
+  const select=el("year");
+  const current=select.selectedIndex;
+  const available=select.options;
+  // The published years are newest first and may have gaps.
+  for(const [id,target] of [["older",current+1],["newer",current-1],["recent",0]]) {
+    const button=el(id);
+    const year=available[target]?.value;
+    button.disabled=!year || current===target;
+    button.title=year ? "Show "+year : "No further observations";
+    button.onclick=button.disabled ? null : ()=>{
+      select.selectedIndex=target;
+      render();
+    };
+  }
+}
 function render(){
+  yearControls();
   const station=course(),period=el("period").value,year=Number(el("year").value),idx=Number(el("metric").value);
   const {rows,selected,reference,n}=comparison(station.readings,period,year,idx);
   visible=[...rows].sort((a,b)=>b[0].localeCompare(a[0]));
@@ -41,6 +58,19 @@ function render(){
     "Readings at 16:00 UTC on "+pLabel(period)+". Snow depth is available from the current hourly file. The historical automated archive supplies water equivalent.";
   el("stats").replaceChildren(stat("Snow depth · "+selected[0],value(selected[2]," cm")),stat("Water equivalent · "+selected[0],value(selected[3]," mm")),
     stat("Earlier same-period median · "+n+" years",value(reference,unit)));
+  // Show relative lengths only for measurements in the same unit.
+  const figures=el("stats").children;
+  const active=figures[idx-2], earlier=figures[2];
+  active.className="measured";
+  if(Number.isFinite(selected[idx]) && Number.isFinite(reference)){
+    const scale=Math.max(selected[idx],reference,1);
+    for(const [item,num] of [[active,selected[idx]],[earlier,reference]]){
+      const track=element("i");
+      track.setAttribute("aria-hidden","true");
+      track.style.setProperty("--length",(100*num/scale)+"%");
+      item.append(track);
+    }
+  }
   renderSeason(station,period,year,idx);
   const link=new URL(location.href);
   link.search=new URLSearchParams({station:el("station").value,period,year,metric:idx});
@@ -54,11 +84,14 @@ const river=initial.get("view")==="river";
 el(river?"river-tab":alpine?"abroad":"here").setAttribute("aria-current","page");
 if(river){
   for(const section of document.querySelectorAll("main>.panel")) section.hidden=section.id!=="river";
-  document.querySelector(".hero p").textContent="Follow the spring snowpack and river flow together. Pick a year or compare two springs on the same calendar.";
+  document.querySelector(".hero p").textContent="Track snowpack and Fraser River flow for one or two springs.";
 } else if(alpine) {
   for(const section of document.querySelectorAll("main>.panel")) section.hidden=section.id!=="alpine";
-  document.querySelector(".hero p").textContent="Find Swiss plots with snow depths like those at a B.C. snow course. Select any paired visit to see both measurements.";
+  document.querySelector(".hero p").textContent="Compare snow depths in B.C. and the Swiss Alps on the same day.";
 }
+// Keep the publication dates and hub examples near the selected observations.
+const landmark=river ? el("river-summary") : alpine ? el("pair-results") : document.querySelector("#winters .hint + .hint");
+landmark.after(el("notes"));
 try{
  const [status,records]=await loadData();courses=records;
  el("edition").textContent=status.manual+" manual courses · "+status.automated+" automated stations · latest observation "+status.latest+" · retrieved "+status.retrieved;

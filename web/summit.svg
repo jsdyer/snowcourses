@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 268">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#3d98b9"/><stop offset=".62" stop-color="#a4ddea"/><stop offset="1" stop-color="#ffdab7"/>
+    </linearGradient>
+    <linearGradient id="night">
+      <stop stop-color="#0b304a"/><stop offset=".2" stop-color="#0b304a" stop-opacity=".88"/>
+      <stop offset=".52" stop-color="#0b304a" stop-opacity="0"/>
+    </linearGradient>
+    <path id="fir" d="M0 0-7 21-4 20-13 35-7 32-17 49-9 46-20 66-13 64-23 81-3 77-3 86H3V78L24 82 14 64 21 67 10 46 17 49 8 33 12 36 5 20 8 22Z"/>
+    <g id="grove">
+      <use href="#fir" transform="scale(.6)"/>
+      <use href="#fir" transform="translate(17 -23) scale(.96)"/>
+      <use href="#fir" transform="translate(38 14) scale(.48)"/>
+      <use href="#fir" transform="translate(55 -6) scale(.69)"/>
+    </g>
+  </defs>
+  <rect width="900" height="268" fill="url(#sky)"/>
+  <circle cx="723" cy="81" r="56" fill="#ff9162"/>
+  <path d="M0 100 171 82 324 85 228 91 397 99ZM561 67 647 63 699 63 646 66 739 69 641 71ZM730 102 843 91 900 92V105Z" fill="#f8ffff" opacity=".69"/>
+  <!-- High ridges and snowfields -->
+  <path d="M0 167 281 96 383 167 475 103 521 123 593 92 627 146 718 104 749 121 813 67 843 90 864 80 900 60V268H0Z" fill="#5fadc2"/>
+  <path d="M701 159 813 67 832 83 815 81 822 93 799 85 790 109 779 107Z M844 94 900 60 900 81 889 74 862 101 874 78Z" fill="#e2f6f9"/>
+  <path d="M133 230 366 99 407 114 452 76 504 105 540 80 560 77 604 23 629 45 644 44 692 111 710 103 767 166 789 183 900 123V268H133Z" fill="#266489"/>
+  <path d="M259 179 366 99 407 114 452 76 506 108 473 102 445 90 455 121 416 108 384 136 369 117Z" fill="#e9fcff"/>
+  <path d="M353 208 441 146 470 133 540 80 560 77 604 23 629 45 644 44 692 111 710 103 767 166 712 129 705 145 678 120 668 95 647 78 635 54 621 55 598 38 615 80 594 63 581 95 558 101 541 132 512 122 478 148 442 159Z" fill="#fffdf2"/>
+  <path d="M604 23 598 38 567 81 542 95 472 134 540 80 560 77ZM634 52 644 44 692 111 670 93 651 63Z" fill="#ffdbb6"/>
+  <path d="M363 208 527 121 507 144 590 92 611 134 564 132 580 119 533 144 511 173 472 163 496 150Z M620 72 639 93 669 161 639 131 612 107 642 124Z" fill="#87cae1"/>
+  <path d="M561 109 592 65 577 97ZM606 47 649 98 623 77ZM430 186 539 140 508 161ZM630 159 579 142 608 145Z" fill="#d4f1f8"/>
+  <path d="M0 188 140 162 248 143 314 172 358 152 496 207 645 173 756 192 900 114V268H0Z" fill="#1c5371"/>
+  <!-- A sweep of wind-blown snow -->
+  <path d="M180 268Q341 148 534 201T900 194V268Z" fill="#b0e3ee"/>
+  <g fill="#194863">
+    <use href="#grove" transform="translate(833 119) scale(.95)"/>
+    <use href="#grove" transform="translate(775 157) scale(.58)"/>
+    <use href="#grove" transform="translate(724 164) scale(.65)"/>
+    <use href="#grove" transform="translate(688 177) scale(.44)"/>
+  </g>
+  <path d="M0 268Q247 148 432 206T900 157V268Z" fill="#f6fdfe"/>
+  <path d="M242 212Q402 209 476 242L453 240Q601 271 807 221L768 241 900 212V268H252Z" fill="#8bc5dd"/>
+  <path d="M0 268V215Q369 194 504 268Z" fill="#0f4260"/>
+  <g fill="#123c56">
+    <use href="#grove" transform="translate(309 158)"/>
+    <use href="#grove" transform="translate(397 181) scale(.85)"/>
+    <use href="#grove" transform="translate(465 215) scale(.68)"/>
+    <use href="#grove" transform="translate(778 214) scale(.82)"/>
+    <use href="#grove" transform="translate(865 138) scale(1.74)"/>
+  </g>
+  <!-- Mountain weather hut and snow stake -->
+  <g transform="translate(658 178)">
+    <path d="M-54 43 42 29 86 31-11 45Z" fill="#5e9dbe"/>
+    <path d="M0 38V10L18-7 37 9V35Z" fill="#ee573a"/>
+    <path d="M37 35V8L73 5V31Z" fill="#a4322d"/>
+    <path d="M47 0V-14H54V0" fill="#123c56"/>
+    <path d="M-8 14 16-13 55-17 81 8 37 13 17-7-4 17Z" fill="#183750"/>
+    <path d="M-9 10 15-17 56-21 80 3 38 9 16-12-6 13Z" fill="#fff"/>
+    <path d="M6 38V16H17V37" fill="#213c50"/>
+    <path d="M23 16H31V25H23ZM45 16H52V23H45ZM59 15H66V22H59Z" fill="#ffe88e"/>
+    <path d="M-12 40 20 33 39 34 84 26 73 37Z" fill="#f6fdfe"/>
+    <path d="M-31-9V44" stroke="#ec4528" stroke-width="4"/>
+    <path d="M-31-7V44" stroke="#fff" stroke-width="4" stroke-dasharray="6 7"/>
+    <path d="M-34-11H-28V-8H-34Z" fill="#153d51"/>
+  </g>
+  <path d="M516 261 607 248 573 257 694 248 649 261ZM742 212 824 183 818 197Z" fill="#f3feff"/>
+  <rect width="900" height="268" fill="url(#night)"/>
+</svg>
