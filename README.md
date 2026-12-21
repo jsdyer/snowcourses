@@ -7,7 +7,7 @@ Try Grouse Mountain’s April survey, then select Barkerville under Automated st
 In Snow to river, compare Barkerville in 2023 and 2012. Jump to the largest spring flow at Hope and slide back to see how much water was still in the snow. Each year shows its number of days with both observations.
 <!-- /coolcode:guide -->
 
-[Browse snow station profiles](https://coolcode.ca/snowcourses/courses/) to see the latest unflagged measurement with a same-period baseline from at least two earlier years. Each profile links to the provincial source files and opens its selected station, date, year and metric in the explorer.
+[Browse snow station profiles](https://coolcode.ca/snowcourses/courses/) to see the latest unflagged measurement with a same-period baseline from at least two earlier years. Each profile links to the provincial source files and opens its selected station, date, year and metric in the explorer. Follow links to other stations using the same reporting period, method and measurement. The links show observation dates and any available elevations. The stations are ordered by survey year, then elevation.
 
 ## Following one snow season
 

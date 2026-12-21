@@ -41,11 +41,30 @@ def measured(value, unit):
     return "No reading" if value is None else f"{value:,.2f}".rstrip("0").rstrip(".") + " " + unit
 
 
+def related_stations(groups):
+    """Connect adjacent profiles within each reporting period, method and metric."""
+    sections = {}
+    for (mode, period, metric), entries in groups.items():
+        if len(entries) < 2:
+            continue
+        # Order by survey year, then elevation. No geographic proximity is implied.
+        entries.sort()
+        heading = "Other manual surveys" if mode == "Manual survey" else "Other automated stations"
+        for i, (_, _, code, _) in enumerate(entries):
+            items = "".join(f"<li>{anchor}</li>" for _, _, peer, anchor in entries[max(0, i - 1):i + 2]
+                            if peer != code)
+            sections[code] = (f"<h2>{heading} for the {period} period</h2>"
+                              f"<p>Each station compares {metric} with its own earlier years. "
+                              f"Observation dates can differ.</p><ul>{items}</ul>")
+    return sections
+
+
 def publish_profiles(stage, tool):
     status = json.loads((stage / "status.json").read_text())
     with open_gzip(stage / "records.json.gz", "rt", encoding="utf-8") as f:
         stations = json.load(f)
-    records = []
+    profiles = []
+    groups = defaultdict(list)
     for code, station in stations.items():
         comparison = latest_comparison(station["readings"])
         if comparison is None:
@@ -65,7 +84,9 @@ def publish_profiles(stage, tool):
         body += table(f"Recent observations for the {period_label} period through {selected[0]}",
                       ["Observed", "Snow depth", "Snow water equivalent", "Survey flag"],
                       [(r[0], measured(r[2], "cm"), measured(r[3], "mm"), r[4] or "—") for r in recent])
-        body += (f'<h2>Station and source</h2><p>{escape(mode)}, station {escape(code)}. Each earlier year contributes '
+        elevation = station.get("elevation")
+        height = f" · {elevation:,} m elevation" if elevation is not None else ""
+        body += (f'<h2>Station and source</h2><p>{escape(mode)}, station {escape(code)}{height}. Each earlier year contributes '
                  'one median for the same period at this station. Flagged or missing measurements are excluded from '
                  'the comparison. Snow water equivalent measures the depth of water held in the snowpack.</p>')
         if mode == "Manual survey":
@@ -80,6 +101,11 @@ def publish_profiles(stage, tool):
                  + escape(max(r[0] for r in station["readings"])) + '.</p><p>'
                  + link('/riverpulse/', 'Explore Canadian river gauges and seasonal flow') + '</p>')
         title = f"{name} ({code}) snow measurements and seasonal comparison"
-        records.append((slug(code), f"{name} · {code} · {mode}", title, intro, body))
+        profiles.append((code, f"{name} · {code} · {mode}", title, intro, body))
+        anchor = link(f"../{slug(code)}/", f"{name} ({code}) · {selected[0]}{height}")
+        groups[mode, period_label, metric_name].append((year, elevation or 0, code, anchor))
+    related = related_stations(groups)
+    records = [(slug(code), label, title, intro, body + related.get(code, ""))
+               for code, label, title, intro, body in profiles]
     publish(stage, tool, "courses", "British Columbia snow measurements by station",
             "Choose a manual snow course or automated station to compare a dated observation with the same period in at least two earlier years.", records)
