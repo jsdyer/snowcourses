@@ -97,6 +97,49 @@ def main():
                 page.select_option("#river-b","")
                 assert page.locator("#river-table tr").count()==153
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                assert page.locator("#melt").is_hidden()
+                root=f"http://127.0.0.1:{server.server_port}/example-tool/"
+                for width in (320, 1030):
+                    page.set_viewport_size({"width":width, "height":910})
+                    page.goto(root)
+                    page.wait_for_selector("#melt-answer:not(:empty)")
+                    assert page.inner_text("#melt-value-a") == page.inner_text("#melt-value-b") == "315 cm"
+                    assert page.get_attribute("#melt-snow","aria-pressed") == "true"
+                    page.locator("#melt-water").press("Enter")
+                    assert page.inner_text("#melt-value-a") == "643 L"
+                    assert page.inner_text("#melt-value-b") == "1,273 L"
+                    assert "630 more litres" in page.inner_text("#melt-answer")
+                    href=page.get_attribute("#melt-share","href")
+                    assert href == "?melt=3A01.1952-01-25.1972-01-31#melt"
+                    page.goto(root+href)
+                    page.wait_for_selector("#melt-answer:not(:empty)")
+                    assert page.get_attribute("#melt-water","aria-pressed") == "true"
+                    page.locator("#melt").screenshot(path=str(screenshots/f"melt-{width}.png"))
+                    page.locator("#melt-same").check()
+                    assert page.input_value("#melt-pair") == "3A01.1964-04-29.1974-04-29"
+                    assert "303 more litres" in page.inner_text("#melt-answer")
+                    page.locator("#melt-snow").press("Space")
+                    page.goto(root+page.get_attribute("#melt-share","href"))
+                    page.wait_for_selector("#melt-share[href]")
+                    assert page.is_checked("#melt-same")
+                    assert page.inner_text("#melt-value-a") == "462 cm"
+                    page.locator("#melt-same").uncheck()
+                    page.select_option("#melt-site","3A08")
+                    page.click("#melt-water")
+                    assert "737 more litres" in page.inner_text("#melt-answer")
+                    page.click("#melt summary")
+                    assert page.locator("#melt-federal").is_hidden()
+                    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                    page.click("#melt-b a")
+                    page.wait_for_selector("#rows tr")
+                    assert page.input_value("#station")=="3A08"
+                    assert page.input_value("#year")=="1958"
+                    assert page.input_value("#period")=="03-01"
+                    assert page.locator("#melt").is_hidden()
+                    assert "1958-02-27" in page.inner_text("#rows tr[data-selected=true]")
+                page.goto(root+"?melt=unavailable#melt")
+                page.wait_for_selector("#melt-warning")
+                assert "unavailable" in page.inner_text("#melt-warning")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, source data, filtering and mobile layout")

@@ -1,5 +1,5 @@
 <!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>BC Snow Depth and Water Equivalent History · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<meta name="description" content="{{DESCRIPTION}}"><title>BC Snow Depth and Water Equivalent History · CoolCode</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./melt.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <meta name="theme-color" content="#0b304a"><link rel="canonical" href="https://coolcode.ca/snowcourses/">
 </head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}#readme">Tool guide</a></header>
@@ -56,6 +56,52 @@
 </div>
 <p>Survey periods are labels. A B.C. crew may visit in late March for the April 1 survey. We use their actual date and the Swiss reading at 06:00 UTC on that date. We leave out flagged visits and missing readings, and keep measured zeroes. Elevation, terrain and observation times vary.</p>
 <p class="meta">Manual snow depths from <a href="https://www.slf.ch/">WSL Institute for Snow and Avalanche Research SLF</a> · <a href="https://doi.org/10.16904/envidat.408">Study plots</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CoolCode matched dates and calculated differences. Use these records for historical comparisons only.</p>
+</section>
+<section id="melt" hidden aria-labelledby="melt-title">
+  <div class="melt-intro">
+    <div class="melt-eyebrow" id="melt-location"></div>
+    <h2 id="melt-title">Same snow depth. Same water?</h2>
+    <p id="melt-opening"></p>
+    <div class="melt-switch" role="group" aria-label="View the same snow before and after melting">
+      <button type="button" id="melt-snow">Show snow</button>
+      <button type="button" id="melt-water">Melt both</button>
+    </div>
+  </div>
+  <div class="melt-scene">
+    <div class="melt-labels">
+      <div><span id="melt-day-a"></span><strong id="melt-value-a"></strong></div>
+      <div><span id="melt-day-b"></span><strong id="melt-value-b"></strong></div>
+    </div>
+    <div class="melt-columns" aria-hidden="true">
+      <div class="melt-column"><div id="melt-fill-a"></div></div>
+      <div class="melt-column"><div id="melt-fill-b"></div></div>
+    </div>
+    <div class="melt-caption" id="melt-caption"></div>
+  </div>
+  <div class="melt-result" role="status" aria-atomic="true">
+    <p id="melt-answer"></p>
+    <p id="melt-why"></p>
+  </div>
+  <div class="melt-controls">
+    <label>B.C. snow course<select id="melt-site"></select></label>
+    <label>Survey years at the same depth<select id="melt-pair"></select></label>
+    <label class="melt-check"><input type="checkbox" id="melt-same">Same month and day only</label>
+  </div>
+  <div class="melt-notes">
+    <a id="melt-share">Link to this pair</a>
+    <details>
+      <summary>Check these readings</summary>
+      <p id="melt-coverage"></p>
+      <p id="melt-a"></p><p id="melt-b"></p>
+      <p>Each reading averages samples taken along a survey route. The drawing shows how deep the water would be if the snow melted in place and all the water stayed there. One millimetre of water over one square metre equals one litre. The estimated density in kilograms per cubic metre divides the water depth by the snow depth in the same units, then multiplies by 1,000. Real runoff depends on what happens after the survey.</p>
+      <p>Pairs share a station, official survey period and published depth in different winters. Actual visit dates can vary. A December visit for a January survey belongs to the following survey year. The largest water gaps at each course appear first. We skip flags, repeated visits within a period and winter, and missing or nonpositive readings. Equal rounded depths can hide small differences.</p>
+      <p>We limit pairs to densities from 50 to 600 kg/m³. Environment and Climate Change Canada uses this range to screen its <a href="https://open.canada.ca/data/en/dataset/f57afb37-90c7-4ff0-a757-ba792a4f40a1">historical gridded snow data</a>. Unusual readings remain in the full explorer below.</p>
+      <p id="melt-federal">The Canadian historical snow survey file for individual stations also lists both visits. Look for BCE-3A01, dates 19520125 and 19720131.</p>
+      <p id="melt-count"></p>
+      <p>Province of British Columbia · <a href="https://catalogue.data.gov.bc.ca/dataset/705df46f-e9d6-4124-bc4a-66f54c07b228">Manual snow survey archive</a> · <a href="https://catalogue.data.gov.bc.ca/dataset/12472805-6f6d-457b-8db2-5c1f42a00099">Current surveys</a> · <a href="https://www2.gov.bc.ca/gov/content/environment/air-land-water/water/water-science-data/water-data-tools/snow-survey-data/about-snow-surveys">How crews sample</a> · <a href="https://pub.data.gov.bc.ca/license/OGL-vbc2.0.pdf">Open Government Licence – British Columbia</a></p>
+    </details>
+    <p id="melt-warning" hidden></p>
+  </div>
 </section>
 <section class="panel" id="winters">
 <div class="panel-heading">

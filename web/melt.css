@@ -1,0 +1,89 @@
+#melt {
+  margin-top:1rem;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:minmax(0,43fr) minmax(0,57fr);
+  grid-template-areas:"intro scene" "result scene" "controls controls" "notes notes";
+}
+#melt-title {font-size:clamp(1.65rem,3.35vw,2.65rem);line-height:1.1;letter-spacing:-.045em;text-wrap:balance}
+.melt-intro {grid-area:intro;padding:clamp(1rem,2.1vw,1.6rem);padding-bottom:.9rem}
+.melt-eyebrow {color:#9e3c20;text-transform:uppercase;font-size:.78rem;font-weight:800;letter-spacing:.13em;margin-bottom:.45rem}
+#melt-opening {margin:.7rem 0 .9rem;text-wrap:pretty}
+.melt-switch {display:flex;gap:.4rem}
+.melt-switch button {
+  flex:auto;min-height:44px;padding:.42rem .65rem;
+  color:var(--accent);background:white;border:1px solid #799dae;
+}
+.melt-switch button:is(:hover:enabled,[aria-pressed=true]) {background:var(--ink);color:white}
+#melt-water[aria-pressed=false] {background:#ffc495;color:#5f260b;border-color:#d98552}
+#melt-water[aria-pressed=false]:hover {background:#ffb77c}
+.melt-result {grid-area:result;padding:0 clamp(1rem,2.1vw,1.6rem) 1.3rem;align-self:start}
+#melt-answer {font-weight:750;font-size:clamp(1.06rem,1.78vw,1.27rem);line-height:1.3;color:#075b73;text-wrap:pretty}
+#melt-why {margin-top:.35rem;line-height:1.4;color:var(--muted);font-size:.92rem}
+.melt-scene {
+  grid-area:scene;display:grid;grid-template-rows:auto 1fr auto;
+  padding-top:1.4rem;text-align:center;color:white;
+  background:#0a344e url(./snowline.svg) no-repeat center bottom / 100% 100%;
+}
+.melt-labels,.melt-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.melt-labels span {font-size:clamp(.82rem,1.55vw,1rem);color:#dff5fc}
+.melt-labels strong {display:block;font-size:clamp(1.5rem,3.3vw,2.55rem);line-height:1.15;letter-spacing:-.035em}
+.melt-columns {margin-top:1rem;min-height:205px}
+.melt-column {
+  width:min(58%,10rem);margin:auto auto 0;height:100%;min-height:205px;position:relative;
+  background:#082e48a1;border:2px solid #bbe8ed;border-bottom-width:4px;
+  overflow:hidden;border-radius:3px 3px 12px 12px;
+}
+.melt-column::after {
+  content:"";position:absolute;inset:0;
+  box-shadow:inset 7px 0 #d0f4fe37,inset -7px 0 #08254023;
+  background:repeating-linear-gradient(0deg,#fff8 0 1.5px,transparent 1.5px 10%) left bottom/14% 100% no-repeat;
+}
+.melt-column>div {
+  position:absolute;inset:auto 0 0;
+  background:linear-gradient(#50edf5,#009abe);border-top:3px solid #beffff;
+}
+#melt[data-stage=snow] .melt-column>div {
+  border-color:white;
+  background:radial-gradient(#a5cfdc88 1px,transparent 2px) 0 0/14px 16px,linear-gradient(150deg,#fff,#bbdfef);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .melt-column>div {transition:height .56s ease}
+}
+.melt-caption {padding:.85rem .3rem 1rem;font-size:.86rem;line-height:1.3;background:#092f47;color:#dbf5ff}
+.melt-controls {
+  grid-area:controls;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:.85rem;align-items:end;
+  padding:1rem clamp(.85rem,2vw,1.6rem);background:#e2eef4;
+}
+.melt-controls select {width:100%;min-height:44px;min-width:0;font-weight:500;border-radius:6px;font-size:.96rem;text-overflow:ellipsis}
+.melt-check {display:flex;align-items:center;min-height:44px;gap:.4rem;cursor:pointer}
+.melt-check input {width:1.2rem;height:1.2rem;accent-color:var(--accent);margin:0}
+.melt-notes {grid-area:notes;font-size:.9rem;padding:.78rem clamp(.85rem,2vw,1.6rem)}
+.melt-notes summary {font-weight:650;color:var(--accent);cursor:pointer;width:fit-content}
+.melt-notes p {max-width:75ch;margin-top:.7rem}
+#melt-share {float:right;font-weight:650}
+#melt-warning {color:#93401d}
+@media (max-width:940px){
+  .melt-controls {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:.55rem}
+  .melt-check {grid-column:1/-1;min-height:2rem}
+}
+@media (max-width:760px) {
+  #melt {grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "scene" "result" "controls" "notes"}
+  .melt-scene {padding-top:.95rem}
+  .melt-columns,.melt-column {min-height:clamp(138px,33vw,208px)}
+  .melt-caption {font-size:.78rem;padding:.68rem .45rem}
+  .melt-result {padding:1rem}
+  #melt-opening {margin:.45rem 0 .8rem}
+}
+@media(max-width:615px) {
+  .melt-controls {grid-template-columns:minmax(0,1fr)}
+  .melt-controls select {font-size:1rem}
+}
+@media(max-width:395px) {
+  .melt-controls select {padding-inline:.34rem}
+  #melt-share {float:none;display:inline-block;margin-bottom:.65rem}
+}

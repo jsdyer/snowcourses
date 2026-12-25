@@ -1,4 +1,5 @@
 import {byId as el, element, option, loadData,csvDownload} from "./shared.mjs";
+import {mountMelt} from './melt.mjs';
 import {comparison} from "./model.mjs";
 import {renderSeason,renderPeriodHistory} from "./season.mjs";
 let courses,visible=[];
@@ -73,6 +74,7 @@ function render(){
   }
   renderSeason(station,period,year,idx);
   const link=new URL(location.href);
+  link.hash="#winters";
   link.search=new URLSearchParams({station:el("station").value,period,year,metric:idx});
   el("share").href=link.href;
   renderPeriodHistory(visible,selected,idx,unit);
@@ -105,10 +107,13 @@ try{
    try { await (await import("./alps.mjs")).mount(courses,initial) }
    catch { el("coverage").textContent="The Swiss archive could not load. Try again or choose B.C. winters." }
  } else {
- const linked=courses[initial.get("station")];
+ const linked=Object.hasOwn(courses,initial.get("station")) && courses[initial.get("station")];
  if(linked)el("mode").value=linked.mode;
  if(["2","3"].includes(initial.get("metric")))el("metric").value=initial.get("metric");
- showStations();initial=null;
+ showStations();
+ if (!linked || initial.has("melt")) mountMelt(courses,initial,status);
+ if (location.hash==="#winters") el("winters").scrollIntoView();
+ initial=null;
  let lastWidth=0;
  new ResizeObserver(([entry])=>{const width=entry.contentRect.width;if(width!==lastWidth){lastWidth=width;render();}}).observe(el("season-plot"));
  }
