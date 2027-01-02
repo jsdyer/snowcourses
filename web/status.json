@@ -1,8 +1,8 @@
 {
-  "retrieved": "2027-01-01",
-  "latest": "2026-12-31",
+  "retrieved": "2027-01-02",
+  "latest": "2027-01-01",
   "count": 394,
-  "readings": 113902,
+  "readings": 113909,
   "manual": 388,
   "automated": 6
 }
